@@ -1,55 +1,17 @@
-import { MetadataRoute } from 'next';
-import { projectService } from '@/services/projectService';
+import type { MetadataRoute } from 'next';
 import { blogService } from '@/services/blogService';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://vance.engineering';
-
+  const base = 'https://dhruvkumar.tech';
+  const pages: MetadataRoute.Sitemap = [
+    { url: base, changeFrequency: 'monthly', priority: 1 },
+    { url: base + '/blog', changeFrequency: 'weekly', priority: 0.8 },
+  ];
   try {
-    const [projects, blogs] = await Promise.all([
-      projectService.getProjects(false),
-      blogService.getBlogPosts(false)
-    ]);
-
-    const projectUrls = projects.map((p) => ({
-      url: `${baseUrl}/#work`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    }));
-
-    const blogUrls = blogs.map((post) => ({
-      url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: post.publishedAt ? new Date(post.publishedAt) : new Date(),
-      changeFrequency: 'weekly' as const,
-      priority: 0.6,
-    }));
-
-    return [
-      {
-        url: baseUrl,
-        lastModified: new Date(),
-        changeFrequency: 'weekly' as const,
-        priority: 1.0,
-      },
-      {
-        url: `${baseUrl}/blog`,
-        lastModified: new Date(),
-        changeFrequency: 'daily' as const,
-        priority: 0.8,
-      },
-      ...projectUrls,
-      ...blogUrls,
-    ];
-  } catch (error) {
-    console.error('Error generating dynamic sitemap:', error);
-    return [
-      {
-        url: baseUrl,
-        lastModified: new Date(),
-        changeFrequency: 'weekly' as const,
-        priority: 1.0,
-      },
-    ];
-  }
+    const posts = await blogService.getBlogPosts(false);
+    for (const post of posts) {
+      pages.push({ url: base + '/blog/' + encodeURIComponent(post.slug), ...(post.publishedAt ? { lastModified: post.publishedAt } : {}), changeFrequency: 'monthly', priority: 0.6 });
+    }
+  } catch { /* keep core public routes discoverable */ }
+  return pages;
 }

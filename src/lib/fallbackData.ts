@@ -82,69 +82,7 @@ export const fallbackProfile = {
 
 export const fallbackProjects: ProjectData[] = [];
 
-export const fallbackBlogs: BlogPostData[] = [
-  {
-    id: 'blog-1',
-    title: 'Designing for the Stochastic Era: Interaction Beyond Chat',
-    slug: 'designing-stochastic-interaction',
-    excerpt: 'Text prompts force high cognitive load. Modern architectures should isolate agent execution states into structured, visual nodes.',
-    contentMarkdown: `## The Chat Interface Fallacy
-Most builders believe that wrapping a raw LLM text input in a chat UI is the final form of AI products. It is actually the most primitive. Text prompts force high cognitive load on the user, requiring them to learn magic phrases to control stochastic models.
-
-### Moving to Object-Oriented AI
-Rather than forcing natural language dialog, modern architectures should isolate agent execution states into structured, visual nodes. Users interact with predictable dashboard triggers, while the agent handles retrieval, context checking, and schema evaluation in the background.
-
-\`\`\`python
-# Example: Running a structured execution state
-from pydantic import BaseModel
-
-class UserIntent(BaseModel):
-    intent_type: str
-    target_id: str
-    parameters: dict
-\`\`\`
-
-### Guidelines for Stochastic UX
-1. **Never show raw tokens**: Render completed structural elements instead of typing streams.
-2. **Expose system status**: Give the user dynamic progress labels (e.g. *Retrieving documents... Checking checksums...*) rather than a blank loader.
-3. **Introduce deterministic fallbacks**: When confidence values fall under thresholds, route actions back to structured inputs.`,
-    categories: ['Product', 'Design'],
-    tags: ['UX', 'Product Thinking', 'Agents'],
-    readingTime: 6,
-    isDraft: false,
-    publishedAt: new Date().toISOString(),
-  },
-  {
-    id: 'blog-2',
-    title: 'Why Vector Databases are Not Search Engine Substitutes',
-    slug: 'vector-databases-are-not-search-engines',
-    excerpt: 'Vector similarity searches look for global conceptual overlap, but fail on exact string queries and numerical identifiers.',
-    contentMarkdown: `## Semantic Search is Not Keyword Matching
-Many engineers drop vector embeddings (e.g., Cosine Similarity checks on vector databases) into their applications and expect it to act like search. In production, this breaks.
-
-### The Limitations of Cosine Similarity
-Vector similarity searches look for global conceptual overlap. If a user queries a specific invoice ID or numerical value, standard vector lookup fails because invoice numbers have little semantic relationship to other texts.
-
-### Designing Hybrid Retrievers
-To build robust search, you must orchestrate **Hybrid Retrieval** setups:
-- **Keyword matching**: BM25 algorithms to fetch exact strings, names, and IDs.
-- **Dense retrieval**: Vector lookup to capture conceptual questions.
-- **Cross-Encoder reranking**: Using small models to score the relevance of compiled chunks.
-
-\`\`\`typescript
-// Hybrid routing pattern
-const keywordResults = await dbSearch.exactKeyword(query);
-const semanticResults = await vectorStore.query(query, 10);
-const mergedResults = rerank(keywordResults, semanticResults);
-\`\`\`
-`,
-    categories: ['Systems Architecture'],
-    tags: ['Databases', 'RAG', 'Vector Search'],
-    readingTime: 5,
-    isDraft: false,
-    publishedAt: new Date().toISOString(),
-  }
-];
+export const fallbackBlogs: BlogPostData[] = [];
 
 export const fallbackSkills: SkillCategory[] = [
   {

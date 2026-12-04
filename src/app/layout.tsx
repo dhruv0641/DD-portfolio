@@ -7,6 +7,9 @@ import { settingsService } from '@/services/settingsService';
 import BackgroundLayer from '@/components/BackgroundLayer';
 import Header from '@/components/Header';
 import AntiCopy from '@/components/AntiCopy';
+import PortfolioShell from '@/components/PortfolioShell';
+import { identity } from '@/lib/portfolioContent';
+import './portfolio.css';
 import Footer from '@/components/Footer';
 import './globals.css';
 
@@ -34,12 +37,9 @@ const fontMono = JetBrains_Mono({
 
 
 export async function generateMetadata(): Promise<Metadata> {
-  // Query SEO parameters from database dynamically
-  const settings = await settingsService.getSettings();
-  
-  const title = settings.name || 'Dhruv Dobariya';
-  const titleSuffix = settings.title || 'AI Engineering & Cybersecurity';
-  const description = settings.metaDescription || 'Portfolio of Dhruvkumar Dobariya: AI engineering, generative AI, intelligent automation and cybersecurity.';
+  const title = identity.name;
+  const titleSuffix = 'AI Engineering & Cybersecurity';
+  const description = identity.summary;
 
   return {
     title: `${title} | ${titleSuffix}`,
@@ -49,7 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: `${title} — ${titleSuffix}`,
       description,
       type: 'website',
-      siteName: 'Dhruvkumar Dobariya',
+      siteName: identity.name,
       url: 'https://dhruvkumar.tech',
       images: ['/uploads/hero_visual.png'],
     },
@@ -117,7 +117,7 @@ export default async function RootLayout({
       <body className="bg-[#0B1220] text-[var(--text)] font-sans antialiased relative min-h-screen">
 
         <ThemeProvider initialSettings={mergedSettings}>
-          <LenisProvider>
+          <PortfolioShell editor={<LenisProvider>
             <BackgroundLayer />
 
             {/* Platform Main Header */}
@@ -134,7 +134,9 @@ export default async function RootLayout({
               name={mergedSettings.name || 'Dhruvkumar Dobariya'}
               email={mergedSettings.contactEmail || 'dhruv.dobariya0641@gmail.com'}
             />
-          </LenisProvider>
+          </LenisProvider>}>
+            {children}
+          </PortfolioShell>
         </ThemeProvider>
       </body>
     </html>

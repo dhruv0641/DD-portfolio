@@ -1,55 +1,17 @@
-import React from 'react';
-import { blogService } from '@/services/blogService';
 import Link from 'next/link';
+import { blogService } from '@/services/blogService';
 
 export const revalidate = 60;
+export const metadata = { title: 'Engineering Journal | Dhruvkumar Dobariya', description: 'Technical writing about AI engineering, software development and cybersecurity.' };
 
 export default async function BlogIndex() {
-  const dbPosts = await blogService.getBlogPosts(false);
-
-  return (
-    <section className="pt-40 pb-20 min-h-screen">
-      <div className="max-w-[1400px] mx-auto px-[8%]">
-        <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--text-dim)] mb-16 flex items-center gap-2">
-          <span>Engineering Journal</span>
-          <div className="flex-1 h-[1px] bg-[rgba(255,255,255,0.04)]" />
-        </div>
-        
-        <div className="max-w-[800px] mb-20">
-          <h1 className="text-[clamp(2rem,5vw,3.5rem)] font-light text-[var(--text)] tracking-tight leading-snug">
-            Essays, research logs, and architectural notes <span className="serif-italic">on applied intelligence.</span>
-          </h1>
-        </div>
-
-        <div className="flex flex-col">
-          {dbPosts.length === 0 ? (
-            <div className="text-sm font-mono text-[var(--text-muted)] py-12 border-t border-[rgba(255,255,255,0.04)]">
-              $ JOURNAL EMPTY — DRAFTS RETRIEVED: 0
-            </div>
-          ) : (
-            dbPosts.map((post) => {
-              const categories: string[] = typeof post.categories === 'string' ? JSON.parse(post.categories || '[]') : (post.categories || []);
-              return (
-                <Link 
-                  href={`/blog/${post.slug}`} 
-                  key={post.id}
-                  className="grid grid-cols-1 md:grid-cols-[1fr_3fr_1fr] gap-6 items-start md:items-center py-12 border-t border-[rgba(255,255,255,0.04)] hover:pl-5 group transition-all duration-300 ease-out last:border-b"
-                >
-                  <div className="font-mono text-xs text-[var(--text-dim)]">
-                    {post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase() : 'DRAFT'}
-                  </div>
-                  <div className="text-xl md:text-2xl text-[var(--text)] group-hover:text-[var(--accent)] transition-colors duration-300 font-light">
-                    {post.title}
-                  </div>
-                  <div className="font-mono text-xs text-[var(--text-dim)] md:text-right">
-                    {categories.join(' / ').toUpperCase()}
-                  </div>
-                </Link>
-              );
-            })
-          )}
-        </div>
-      </div>
-    </section>
-  );
+  const posts = await blogService.getBlogPosts(false);
+  return <section className="pf-container pf-section">
+    <header className="pf-section-heading"><Link href="/" className="pf-text-link">← Portfolio</Link><p className="pf-kicker">ENGINEERING JOURNAL</p><h1 className="pf-journal-title">Learning in public.</h1><p>Technical notes on AI, automation, software engineering and security.</p></header>
+    {posts.length === 0 ? <p className="pf-card">New articles will appear here when published.</p> : <div className="pf-project-grid">{posts.map(post => <article key={post.slug} className="pf-card pf-project">
+      <p className="pf-kicker">{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString('en-GB',{month:'short',year:'numeric'}) : 'Article'}</p>
+      <h3>{post.title}</h3>{post.excerpt && <p>{post.excerpt}</p>}
+      <Link href={'/blog/' + encodeURIComponent(post.slug)} className="pf-text-link">Read article ↗</Link>
+    </article>)}</div>}
+  </section>;
 }
