@@ -38,17 +38,19 @@ export async function generateMetadata(): Promise<Metadata> {
   const settings = await settingsService.getSettings();
   
   const title = settings.name || 'Dhruv Dobariya';
-  const titleSuffix = settings.title || 'Applied AI Engineer';
-  const description = settings.metaDescription || 'Applied AI Systems Portfolio';
+  const titleSuffix = settings.title || 'AI Engineering & Cybersecurity';
+  const description = settings.metaDescription || 'Portfolio of Dhruvkumar Dobariya: AI engineering, generative AI, intelligent automation and cybersecurity.';
 
   return {
-    title: 'Dhruvkumar Dobariya',
+    title: `${title} | ${titleSuffix}`,
     description,
-    metadataBase: new URL('https://vance.engineering'),
+    metadataBase: new URL('https://dhruvkumar.tech'),
     openGraph: {
       title: `${title} — ${titleSuffix}`,
       description,
       type: 'website',
+      siteName: 'Dhruvkumar Dobariya',
+      url: 'https://dhruvkumar.tech',
       images: ['/uploads/hero_visual.png'],
     },
     twitter: {
@@ -75,7 +77,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport = {
-  themeColor: '#090909',
+  themeColor: '#0B1220',
 };
 
 export default async function RootLayout({
@@ -88,12 +90,12 @@ export default async function RootLayout({
   
   const defaultThemeConfig = {
     themeMode: 'dark',
-    colorBg: '#090909',
-    colorSurface: '#111111',
-    colorText: '#F5F5F5',
-    colorTextMuted: '#A1A1AA',
-    colorAccent: '#0066FF',
-    colorAccentRgb: '0, 102, 255',
+    colorBg: '#0B1220',
+    colorSurface: '#182235',
+    colorText: '#F1F5F9',
+    colorTextMuted: '#A0AEC0',
+    colorAccent: '#7096C4',
+    colorAccentRgb: '112, 150, 196',
     radius: '8px',
     showNoise: '1',
     reduceMotion: '0',
@@ -112,7 +114,7 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://wayngkrsvlygkmktracr.supabase.co" />
         <link rel="dns-prefetch" href="https://wayngkrsvlygkmktracr.supabase.co" />
       </head>
-      <body className="bg-[#090909] text-[var(--text)] font-sans antialiased relative min-h-screen">
+      <body className="bg-[#0B1220] text-[var(--text)] font-sans antialiased relative min-h-screen">
 
         <ThemeProvider initialSettings={mergedSettings}>
           <LenisProvider>
