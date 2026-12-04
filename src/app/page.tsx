@@ -47,7 +47,26 @@ export default async function Page() {
   ]);
 
   const dbPosts = dbPostsAll.slice(0, 3);
-  const bio = settings.bio || 'Applied AI Systems Architect.';
+  const publicExperiences = experiences
+    .filter(exp => !/^(Vance Engineering|Stochastic Labs)$/i.test(exp.company.trim()))
+    .map(exp => /kombee/i.test(exp.company) ? {
+      ...exp, role: 'AI Engineer Intern', timeline: 'May 2026 – November 2026',
+      description: 'Developed and tested AI-powered automation, document processing, enterprise integrations and agentic workflows using Python, FastAPI and LLMs.'
+    } : exp);
+  if (!publicExperiences.some(exp => /kombee/i.test(exp.company))) {
+    publicExperiences.push({ id: 'portfolio-kombee', role: 'AI Engineer Intern', company: 'Kombee Technologies', location: 'Surat, India', timeline: 'May 2026 – November 2026', description: 'Built AI-powered solutions and enterprise automation workflows.', position: 0 });
+  }
+  if (!publicExperiences.some(exp => /vulnux/i.test(exp.company))) {
+    publicExperiences.push({ id: 'portfolio-vulnux', role: 'Security Engineer', company: 'Vulnux Security', location: 'Mohali, India', timeline: 'From May 2026', description: 'Vulnerability assessment, security analysis, secure development review and remediation recommendations.', position: 1 });
+  }
+  const publicEducation = education.filter((edu, index, all) =>
+    !/Gujarat Technological University/i.test(edu.institution) &&
+    all.findIndex(item => item.institution.trim().toLowerCase() === edu.institution.trim().toLowerCase() && item.degree.trim().toLowerCase() === edu.degree.trim().toLowerCase()) === index
+  );
+  if (!publicEducation.some(edu => /uka tarsadia/i.test(edu.institution))) {
+    publicEducation.push({ id: 'portfolio-education', degree: 'B.Sc. Information Technology', institution: 'Uka Tarsadia University', location: 'Gujarat, India', timeline: '2023 – 2026', position: 0 });
+  }
+  const bio = 'AI Engineer with practical experience in Generative AI, agentic workflows, intelligent automation and cybersecurity. Currently developing expertise in AI security and AWS cloud security.';
   const availability = settings.status || 'AVAILABLE FOR NEW WORK';
 
   const beliefItems = [
@@ -84,11 +103,11 @@ export default async function Page() {
             </div>
 
             <h1 className="text-[clamp(2.5rem,7.5vw,6rem)] font-light leading-[1.05] tracking-tight text-white">
-              {settings.heroTitlePrefix || 'Designing'}{' '}
-              <span className="serif-italic text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-zinc-400">
-                {settings.heroTitleItalic || 'deterministic'}
+              Building{' '}
+              <span className="serif-italic text-transparent bg-clip-text bg-gradient-to-r from-slate-100 to-[#7096C4]">
+                intelligent
               </span>{' '}
-              {settings.heroTitleSuffix || 'workflows for AI agents.'}
+              and secure systems.
             </h1>
 
             <p className="text-[clamp(1.1rem,2vw,1.4rem)] text-[var(--text-muted)] max-w-[680px] leading-[1.6] font-light">
@@ -118,7 +137,7 @@ export default async function Page() {
       </section>
 
       {/* SECTION 2: STORYTELLING ABOUT & BELIEFS */}
-      <section id="identity" className="py-40 border-b border-[var(--grid-line)]">
+      <section id="identity" className="py-20 lg:py-40 border-b border-[var(--grid-line)]">
         <div className="max-w-[1400px] mx-auto px-[8%]">
           <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--text-dim)] mb-12 flex items-center gap-2">
             <span>01 / About</span>
@@ -127,17 +146,17 @@ export default async function Page() {
 
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.5fr] gap-20">
             <h2 className="text-[clamp(2rem,4vw,3.2rem)] leading-[1.2] font-light text-white tracking-tight">
-              {settings.aboutTitlePrefix || 'Building software'} <br />
+              AI engineering <br />
               <span className="serif-italic text-[var(--text-muted)]">
-                {settings.aboutTitleItalic || 'that solves real problems.'}
+                with a security mindset.
               </span>
             </h2>
             <div className="flex flex-col gap-8">
               <p className="text-[var(--text-muted)] text-[1.1rem] leading-[1.7] font-light font-sans">
-                {settings.aboutParagraph1 || 'I operate at the intersection of machine cognition and human agency. Most modern AI products expose the raw, chaotic mechanics of underlying models. I believe software should tame that chaos—delivering high-utility, predictable, and deeply respectful interactions.'}
+                I completed a six-month AI Engineering internship at Kombee Technologies, contributing to document processing, commerce intelligence, intelligent issue management and agentic workflows. My experience spans Python, FastAPI, LLM integration, enterprise APIs and the software development lifecycle.
               </p>
               <p className="text-[var(--text-muted)] text-[1.1rem] leading-[1.7] font-light font-sans">
-                {settings.aboutParagraph2 || 'I write robust, multi-agent state machines, optimized retrieval schemas, and evaluation harnesses. My work is built to be fast, production-ready, and architected to safeguard user attention instead of taxing it.'}
+                My security engineering experience at Vulnux Security includes vulnerability assessment, security analysis, secure code and configuration review, and remediation recommendations. I am continuing to develop practical skills in AI security and cloud security.
               </p>
             </div>
           </div>
@@ -148,14 +167,14 @@ export default async function Page() {
       </section>
 
       {/* SECTION 3: WORK SHOWCASE */}
-      <section id="work" className="py-40 border-b border-[var(--grid-line)]">
+      <section id="work" className="py-20 lg:py-40 border-b border-[var(--grid-line)]">
         <div className="max-w-[1400px] mx-auto px-[8%]">
           <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--text-dim)] mb-20 flex items-center gap-2">
             <span>02 / Featured Projects</span>
             <div className="flex-1 h-[1px] bg-[var(--grid-line)]" />
           </div>
 
-          <div className="flex flex-col gap-40">
+          <div className="flex flex-col gap-20 lg:gap-40">
             {dbProjects.map((project, index) => {
               const isEven = index % 2 === 0;
               const metrics: Array<{ value: string; label: string }> = typeof project.metrics === 'string' ? JSON.parse(project.metrics || '[]') : (project.metrics || []);
@@ -165,7 +184,7 @@ export default async function Page() {
               return (
                 <div
                   key={project.id}
-                  className={`grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-24 items-center ${!isEven ? 'lg:grid-cols-[1fr_1.1fr]' : ''}`}
+                  className={`grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-12 lg:gap-24 items-center ${!isEven ? 'lg:grid-cols-[1fr_1.1fr]' : ''}`}
                 >
                   {isEven && (
                     <div className="project-visual group rounded-2xl border border-[var(--grid-line)] overflow-hidden bg-[#0d0d10] aspect-[16/10] relative">
@@ -219,7 +238,7 @@ export default async function Page() {
       </section>
 
       {/* SECTION 4: CASE STUDY DETAILS */}
-      <section id="case" className="py-40 border-b border-[var(--grid-line)]">
+      <section id="case" className="py-20 lg:py-40 border-b border-[var(--grid-line)]">
         <div className="max-w-[1400px] mx-auto px-[8%]">
           <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--text-dim)] mb-16 flex items-center gap-2">
             <span>03 / Engineering Case Study</span>
@@ -270,7 +289,7 @@ export default async function Page() {
       </section>
 
       {/* SECTION 5: SKILLS CONSOLE (REPLACES LISTS) */}
-      <section className="py-40 border-b border-[var(--grid-line)]">
+      <section className="py-20 lg:py-40 border-b border-[var(--grid-line)]">
         <div className="max-w-[1400px] mx-auto px-[8%]">
           <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--text-dim)] mb-16 flex items-center gap-2">
             <span>04 / Technical Skills</span>
@@ -286,13 +305,7 @@ export default async function Page() {
                     <div key={skill.id} className="flex flex-col gap-2">
                       <div className="flex justify-between items-center text-xs">
                         <span className="text-white font-medium">{skill.name}</span>
-                        <span className="font-mono text-gray-500">{skill.proficiency}%</span>
-                      </div>
-                      <div className="w-full bg-[#131317] h-1 rounded-full overflow-hidden">
-                        <div
-                          className="bg-white h-full transition-all duration-500"
-                          style={{ width: `${skill.proficiency}%` }}
-                        />
+                        
                       </div>
                     </div>
                   ))}
@@ -303,10 +316,21 @@ export default async function Page() {
         </div>
       </section>
 
-      {/* SECTION 6: PREMIUM EXPERIENCE & EDUCATION TIMELINES */}
-      <section className="py-40 border-b border-[var(--grid-line)]">
+      <section className="py-16 lg:py-24 border-b border-[var(--grid-line)]">
         <div className="max-w-[1400px] mx-auto px-[8%]">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-24">
+          <h2 className="text-2xl text-white font-medium mb-3">Developing specializations</h2>
+          <p className="text-[var(--text-muted)] mb-6">Current learning focus, distinct from professional experience.</p>
+          <div className="flex flex-wrap gap-3">
+            {['AI Security', 'AWS Cloud Security', 'Application & API Security', 'DevSecOps'].map(topic => (
+              <span key={topic} className="border border-[var(--grid-line)] text-[var(--text)] rounded-lg px-4 py-2 text-sm">{topic}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+      {/* SECTION 6: PREMIUM EXPERIENCE & EDUCATION TIMELINES */}
+      <section className="py-20 lg:py-40 border-b border-[var(--grid-line)]">
+        <div className="max-w-[1400px] mx-auto px-[8%]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
 
             {/* Experience timeline */}
             <div>
@@ -315,7 +339,7 @@ export default async function Page() {
                 <div className="flex-1 h-[1px] bg-[var(--grid-line)]" />
               </div>
               <div className="flex flex-col gap-10 border-l border-[var(--grid-line)] pl-8">
-                {experiences.map((exp) => (
+                {publicExperiences.map((exp) => (
                   <div key={exp.id} className="relative flex flex-col gap-2">
                     {/* Node indicator */}
                     <div className="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-[#050506] border-2 border-[var(--accent)] flex items-center justify-center">
@@ -337,7 +361,7 @@ export default async function Page() {
                 <div className="flex-1 h-[1px] bg-[var(--grid-line)]" />
               </div>
               <div className="flex flex-col gap-10 border-l border-[var(--grid-line)] pl-8">
-                {education.map((edu) => (
+                {publicEducation.map((edu) => (
                   <div key={edu.id} className="relative flex flex-col gap-2">
                     <div className="absolute -left-[41px] top-1.5 w-4 h-4 rounded-full bg-[#050506] border-2 border-zinc-700 flex items-center justify-center">
                       <div className="w-1.5 h-1.5 rounded-full bg-zinc-500" />
@@ -357,7 +381,7 @@ export default async function Page() {
 
       {/* SECTION 7: SERVICES CORE OFFERINGS */}
       {services.length > 0 && (
-        <section className="py-40 border-b border-[var(--grid-line)]">
+        <section className="py-20 lg:py-40 border-b border-[var(--grid-line)]">
           <div className="max-w-[1400px] mx-auto px-[8%]">
             <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--text-dim)] mb-16 flex items-center gap-2">
               <span>06 / What I Build</span>
@@ -383,7 +407,7 @@ export default async function Page() {
 
       {/* SECTION 8: CLIENT TESTIMONIALS CAROUSEL */}
       {testimonials.length > 0 && (
-        <section className="py-40 border-b border-[var(--grid-line)]">
+        <section className="py-20 lg:py-40 border-b border-[var(--grid-line)]">
           <div className="max-w-[1400px] mx-auto px-[8%]">
             <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--text-dim)] mb-16 flex items-center gap-2">
               <span>07 / Recommendations</span>
@@ -415,7 +439,7 @@ export default async function Page() {
       )}
 
       {/* SECTION 9: LIVE AI SYSTEMS ARCHITECTURE */}
-      <section id="thinking" className="py-40 border-b border-[var(--grid-line)]">
+      <section id="thinking" className="py-20 lg:py-40 border-b border-[var(--grid-line)]">
         <div className="max-w-[1400px] mx-auto px-[8%]">
           <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--text-dim)] mb-8 flex items-center gap-2">
             <span>08 / Engineering Process</span>
@@ -437,7 +461,7 @@ export default async function Page() {
       </section>
 
       {/* SECTION 10: CERTIFICATIONS & LEARNING */}
-      <section id="certifications" className="py-40 border-b border-[var(--grid-line)]">
+      <section id="certifications" className="py-20 lg:py-40 border-b border-[var(--grid-line)]">
         <div className="max-w-[1400px] mx-auto px-[8%]">
           <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--text-dim)] mb-16 flex items-center gap-2">
             <span>09 / Certifications</span>
@@ -448,7 +472,7 @@ export default async function Page() {
       </section>
 
       {/* SECTION 11: WRITING */}
-      <section id="writing" className="py-40 border-b border-[var(--grid-line)]">
+      <section id="writing" className="py-20 lg:py-40 border-b border-[var(--grid-line)]">
         <div className="max-w-[1400px] mx-auto px-[8%]">
           <div className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--text-dim)] mb-16 flex items-center gap-2">
             <span>10 / Technical Writing</span>
@@ -481,7 +505,7 @@ export default async function Page() {
       </section>
 
       {/* SECTION 12: CONTACT */}
-      <section id="build" className="py-40 relative overflow-hidden">
+      <section id="build" className="py-20 lg:py-40 relative overflow-hidden">
         {/* Ambient radial glow */}
         <div
           className="absolute inset-0 pointer-events-none"
@@ -520,7 +544,7 @@ export default async function Page() {
                 </a>
                 <div className="flex items-center gap-3 text-[var(--text-muted)]">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 opacity-40"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
-                  <span>{profile?.location || 'San Francisco, CA & Remote'}</span>
+                  <span>{profile?.location || 'Surat, India'}</span>
                 </div>
 
                 {/* Social links */}
